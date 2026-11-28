@@ -1,1 +1,5 @@
-window.STATION_CONFIG={url:'',anonKey:''}; // Fill with your Supabase project URL and publishable/anon key. Never use service_role.
+
+window.STATION_CONFIG = {
+  url: 'https://fpaunhchxpkyosfivuyk.supabase.co',
+  anonKey: 'sb_publishable_E5jsMcWgQvF0EysX6vBH6A_eEcYnfmv'
+};
