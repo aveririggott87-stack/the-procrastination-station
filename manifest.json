@@ -1,1 +1,1 @@
-{"name":"The Procrastination Station","short_name":"Station","start_url":"./","scope":"./","display":"standalone","background_color":"#f2e8cf","theme_color":"#386641","icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"The Procrastination Station","short_name":"Station","start_url":"./","scope":"./","display":"standalone","background_color":"#f2e8cf","theme_color":"#386641","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
