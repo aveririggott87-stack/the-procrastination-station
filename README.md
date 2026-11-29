@@ -5,3 +5,6 @@ Extract the ZIP. Upload ALL extracted files directly to the root of your existin
 Supabase URL and publishable key are already configured. If you already ran the SQL and set the authentication redirect URL, do not repeat those steps. Otherwise run setup.sql once in Supabase SQL Editor and set the Site URL and allowed redirect URL to your GitHub Pages URL. Default Supabase email delivery may restrict recipients to project team members; configure custom SMTP before inviting other users.
 
 For local development run npm test and serve this directory over HTTP. Do not put database passwords or secret keys in this repository. Confirm stock asset web usage rights.
+
+## Version 3 update
+Upload all 16 files directly into your existing GitHub repository root, replacing matching names. No database changes are required. Existing account keys and stored state are unchanged. Personal to-dos use the existing parking list. Reset session discards only the active queue. Winter white replaces the default Christmas tan. Browser interaction testing could not run in the restricted build environment.
