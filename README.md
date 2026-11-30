@@ -16,3 +16,12 @@ V5: Real-life rewards now support editing and deletion, including existing and r
 
 ## V7
 IM Fell English and Karla load through Google Fonts. Settings has separate appearance, cleaning, audio and account sections. Preview buttons use unsaved volume values; Save persists preferences. Ambient sound is synthesized winter wind or fireplace, or None. Playback requires a user click. Existing accounts and state schema are unchanged; older voice volume inherits the previous shared volume.
+
+## V8
+Completed task occurrences cannot award XP again through the checklist or session engine. Daily tasks reopen on manual new day; longer recurring tasks reopen after their interval. Previously awarded XP is intentionally retained. The seasonal video is shared across tabs except Settings. Audio still uses browser speech and generated sounds; external audio files are not included.
+
+## V9
+Home / Today shows all outstanding personal to-dos from the shared list. Completing an item there updates the same record without awarding cleaning XP. No database changes.
+
+## V10 update
+Upload all 16 files at the repository root. No Supabase schema changes. Home contains the full personal to-do list; Task Library is management only. Dashboard combines lifetime XP, weekly activity, logged time, room activity, discoveries and filterable history. Local calendar dates determine daily eligibility; the app checks for a new date while open and on startup. Daily quests refresh on the next local day (claim completed daily quests before midnight). Existing history and XP are retained. Room bars represent share of weekly logged activity, not a cleanliness score. Weekly XP shown as logged XP excludes awards that older versions did not write into history. Browser smoke test was attempted but blocked by the environment; engine tests passed.
