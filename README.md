@@ -25,3 +25,6 @@ Home / Today shows all outstanding personal to-dos from the shared list. Complet
 
 ## V10 update
 Upload all 16 files at the repository root. No Supabase schema changes. Home contains the full personal to-do list; Task Library is management only. Dashboard combines lifetime XP, weekly activity, logged time, room activity, discoveries and filterable history. Local calendar dates determine daily eligibility; the app checks for a new date while open and on startup. Daily quests refresh on the next local day (claim completed daily quests before midnight). Existing history and XP are retained. Room bars represent share of weekly logged activity, not a cleanliness score. Weekly XP shown as logged XP excludes awards that older versions did not write into history. Browser smoke test was attempted but blocked by the environment; engine tests passed.
+
+## V10.1
+Removed obsolete tasksView reference that prevented startup. Replaced background video with a 29-second 720p clip with a blended loop transition and updated poster/cache. No database or storage schema changes.
