@@ -28,3 +28,6 @@ Upload all 16 files at the repository root. No Supabase schema changes. Home con
 
 ## V10.1
 Removed obsolete tasksView reference that prevented startup. Replaced background video with a 29-second 720p clip with a blended loop transition and updated poster/cache. No database or storage schema changes.
+
+### V10.2
+Cleaning history is collapsed by default on the Dashboard. Expand it to view entries and change the date filter. No data migration required.
