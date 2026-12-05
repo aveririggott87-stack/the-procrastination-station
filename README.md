@@ -1,3 +1,7 @@
+## V10.7 — Cleaning workflow
+
+Tasks now use ordered cleaning phases and equipment guidance. All 61 default tasks have individual instructions. Existing IDs, saved progress and custom descriptions are retained. Starting preferences can intentionally override the default order. Existing active sessions are not reordered automatically. No database change. Browser navigation testing was blocked by the environment. Advanced dependencies, dynamic machine availability, and additional game mechanics remain future improvements.
+
 # The Procrastination Station — corrected flat upload
 
 Extract the ZIP. Upload ALL extracted files directly to the root of your existing GitHub repository and commit, replacing matching files. No folders are required. GitHub Pages should use main / (root). After deployment, hard refresh.
