@@ -9,3 +9,20 @@ for(const m of ['Daily maintenance','Apartment reset','Deep clean','Quick clean'
 const active={queue:[{id:'done',room:'A'},{id:'one',room:'A'},{id:'two',room:'B'},{id:'three',room:'B'}],index:1,elapsed:12,started:123,completed:['done']};assert(prioritizeSession(active,'room','B',42));assert.deepEqual(active.queue.map(t=>t.id),['done','two','three','one']);assert.equal(active.queue[3].savedElapsed,42);assert.equal(active.elapsed,0);assert.equal(active.started,null);assert(prioritizeSession(active,'task','one',15));assert.equal(active.elapsed,42);assert.equal(active.queue[2].savedElapsed,15);assert.deepEqual(active.completed,['done']);console.log('Starting preferences for all modes and active queue reordering tests passed');
 
 const wf=fresh();const seq=plan(wf,'Apartment reset',720,'High','');assert(seq.findIndex(t=>t.id==='4-1')<seq.findIndex(t=>t.id==='0-5'));assert(seq.findIndex(t=>t.id==='0-8')<seq.findIndex(t=>t.id==='0-5'));assert(seq.findIndex(t=>t.id==='0-5')<seq.findIndex(t=>t.id==='0-10'));assert(seq.every(t=>t.description&&!t.description.startsWith('Finish the named')));const {migrateWorkflow}=await import('./tasks.js');wf.tasks[0].enabled=false;wf.tasks[0].done='2026-01-01';wf.tasks[0].description='Finish the named surface or action only; put supplies away.';migrateWorkflow(wf);assert.equal(wf.tasks[0].enabled,false);assert.equal(wf.tasks[0].done,'2026-01-01');assert(!wf.tasks[0].description.startsWith('Finish the named'));console.log('Workflow order and migration tests passed');
+// Living village markup and progress gating (no browser or account required).
+{
+ const {readFileSync}=await import('node:fs'); const {runInNewContext}=await import('node:vm'); const {landmarks}=await import('./tasks.js');
+ const source=readFileSync(new URL('./app.js',import.meta.url),'utf8');
+ const fx=source.slice(source.indexOf('const villageWindows='),source.indexOf('function mapView()'));
+ const ctx={landmarks}; const renderEffects=runInNewContext(fx+'\nvillageEffects',ctx);
+ const empty=renderEffects(()=>0); const full=renderEffects(l=>l.goal); const partial=renderEffects(l=>l.cat==='laundry'?1:0);
+ const assert=(v,msg)=>{if(!v)throw Error(msg)};
+ assert((empty.match(/class="village-snow"/g)||[]).length===42,'ambient snow');
+ assert(!empty.includes('class="village-smoke"')&&!empty.includes('class="portal-spark"'),'locked effects hidden');
+ assert(partial.includes('fill="url(#windowLight)"')&&!partial.includes('class="village-smoke"'),'progress lights before restoration');
+ assert((full.match(/class="village-smoke"/g)||[]).length===16,'restored chimney smoke');
+ assert((full.match(/class="portal-spark"/g)||[]).length===14,'unlocked portal effects');
+ assert(landmarks.every(l=>l.x>0&&l.x<100&&l.y>0&&l.y<100),'hotspots in bounds');
+ assert(source.includes("l.cat==='secret'&&count(l)<l.goal?'':"),'secret marker gated');
+ console.log('Village effect generation, progress gating and hotspot bounds passed');
+}
