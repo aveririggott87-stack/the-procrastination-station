@@ -17,11 +17,11 @@ const wf=fresh();const seq=plan(wf,'Apartment reset',720,'High','');assert(seq.f
  const ctx={landmarks}; const renderEffects=runInNewContext(fx+'\nvillageEffects',ctx);
  const empty=renderEffects(()=>0); const full=renderEffects(l=>l.goal); const partial=renderEffects(l=>l.cat==='laundry'?1:0);
  const assert=(v,msg)=>{if(!v)throw Error(msg)};
- assert((empty.match(/class="village-snow"/g)||[]).length===42,'ambient snow');
+ assert((empty.match(/class="village-snow layer-/g)||[]).length===74,'ambient snow');
  assert(!empty.includes('class="village-smoke"')&&!empty.includes('class="portal-spark"'),'locked effects hidden');
  assert(partial.includes('fill="url(#windowLight)"')&&!partial.includes('class="village-smoke"'),'progress lights before restoration');
- assert((full.match(/class="village-smoke"/g)||[]).length===16,'restored chimney smoke');
- assert((full.match(/class="portal-spark"/g)||[]).length===14,'unlocked portal effects');
+ assert((full.match(/class="village-smoke"/g)||[]).length===20,'restored chimney smoke');
+ assert((full.match(/class="portal-spark"/g)||[]).length===22,'unlocked portal effects');
  assert(landmarks.every(l=>l.x>0&&l.x<100&&l.y>0&&l.y<100),'hotspots in bounds');
  assert(source.includes("l.cat==='secret'&&count(l)<l.goal?'':"),'secret marker gated');
  console.log('Village effect generation, progress gating and hotspot bounds passed');

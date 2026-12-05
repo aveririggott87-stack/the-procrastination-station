@@ -83,3 +83,7 @@ main[data-page=map]{max-width:1360px;width:calc(100% - 48px)}
 @keyframes portal-shimmer{from{opacity:.35}to{opacity:1}}
 @keyframes portal-mote{0%{transform:translateY(18px) scale(.7);opacity:0}24%{opacity:1}100%{transform:translateY(-24px) scale(1.15);opacity:0}}
 @media(max-width:900px){main[data-page=map]{width:100%;padding-left:12px;padding-right:12px}.living-village.is-compact{max-height:430px}.village-toolbar{align-items:stretch}.village-toolbar button{width:100%}}
+
+/* Preserve complete artwork and aligned overlays at both sizes. */
+.living-village.is-compact{max-height:none;width:min(100%,calc(min(52vh,520px) * 1648 / 928));margin-inline:auto}.living-village.is-compact::after{display:none}.living-village.is-expanded{width:100%;max-height:none}.village-smoke,.village-lamp,.portal-spark{transform-box:fill-box;transform-origin:center}.village-smoke,.village-snow,.portal-spark{animation-delay:var(--delay)}
+@media(prefers-reduced-motion:reduce){.village-smoke,.village-snow,.village-lamp,.portal-pulse,.portal-spark{animation:none!important}}

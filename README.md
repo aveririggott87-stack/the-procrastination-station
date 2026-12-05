@@ -45,8 +45,11 @@ Dashboard content now lives on Home; old Dashboard and History links resolve to 
 ### V10.5
 Replaced Christmas background video with the snowy pinecone clip, optimized to 720p with a blended loop and matching poster. Updated cache version. No changes to map artwork, cleaning behavior or database.
 
-## V10.8.1 — Living village visual release
+## V10.8 — Living village visual release
 - New winter artwork and art-aligned landmarks. Window lights and lanterns increase with existing landmark counters; restored buildings have drifting chimney smoke; the market tree lights up; the secret woodland portal animates only after its existing unlock. Snow is ambient and collectible reveals include a brief particle burst. Reduced-motion preferences disable moving effects. No changes to XP thresholds, account storage or database schema.
 - Wide-screen Home uses two columns for the hero/adventure summary, and Map has its own wider content limit. Existing mobile layout remains single-column where needed. Focus retains its narrow layout.
 - New quest chains, additional secret locations, seasonal world unlocking and advanced adaptive cleaning are not part of this visual release.
 - Engine and overlay markup tests pass. Full live-browser visual testing was blocked by the environment's browser navigation policy. Inspect the animation placement on the deployed website before further game development.
+
+## V10.8.2
+Restores all application functions accidentally removed in V10.8.1; compact map preserves the full artwork and overlay alignment.
