@@ -31,3 +31,12 @@ Removed obsolete tasksView reference that prevented startup. Replaced background
 
 ### V10.2
 Cleaning history is collapsed by default on the Dashboard. Expand it to view entries and change the date filter. No data migration required.
+
+## V10.3
+Optional room/task priority on Home and Plan; Focus can reorder pending tasks and retain elapsed time. Starting preferences respect cleaning mode, scope, effort and budget. No database changes.
+
+### V10.4
+Dashboard content now lives on Home; old Dashboard and History links resolve to Home. Adventure rank titles are derived from lifetime XP (no XP changes), and next-discovery progress is derived from existing seasonal counts. Cleaning history remains collapsed by default. No database changes.
+
+### V10.5
+Replaced Christmas background video with the snowy pinecone clip, optimized to 720p with a blended loop and matching poster. Updated cache version. No changes to map artwork, cleaning behavior or database.
