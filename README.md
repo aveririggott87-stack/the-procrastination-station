@@ -71,3 +71,10 @@ Upload all 16 files at the repository root. No Supabase changes. The two supplie
 - Inline Focus is capped at 680px on wide screens and sits beside Quick launch / planning. On smaller screens it stacks and remains capped at 720px. Pop-up remains available and uses the existing focus layout. Existing game assets, session cancellation and transactional XP rules are unchanged.
 - All existing engine tests and new priority/time-budget tests pass. Local Chromium DOM tests using simulated storage verified priority changes persist, optional timed reset starts, Focus can minimize into a narrow column, mobile width does not overflow, and previous session controls still function. Live GitHub/Supabase, external fonts and actual video playback were not verified in this environment.
 - Upload all 16 files at repository root, replacing matching names. No Supabase SQL changes. Cache version updated.
+
+## V10.9.2 — Home layout refinement
+Compact full-width introduction, independent cleaning and support columns, and a standalone collapsible planning card. Focus appears only while a session is active. Desktop cards no longer reserve equal-height rows. Narrow screens stack. All existing session, reward, task priority and persistence logic is unchanged.
+
+Task Library rows now show Edit, Disable/Enable, Delete in that order. Priority is editable only in the task editor (existing values retained). No new state fields or schema changes.
+- Fixed an existing form submission defect: a hidden input named `id` shadowed the form's ID property, preventing task and reward editors from dispatching their save actions. Submit dispatch now reads the actual ID attribute.
+- All engine regression tests passed. Local Chromium DOM tests verified Home with and without a session, pop-up minimize, timeline, task editing and priority persistence, action order, disable/enable, timed reset, cancellation, board reset, and mobile width. Visual screenshots inspected with the shipped poster, local fonts substituted. Live account synchronization, external fonts and video playback were not verified.

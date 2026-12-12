@@ -1,4 +1,4 @@
-import {rooms,tasks,taskWorkflow} from './tasks.js?v=10.9.1';
+import {rooms,tasks,taskWorkflow} from './tasks.js?v=10.9.2';
 export const uid=()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2);
 export const fresh=()=>({version:1,tasks:structuredClone(tasks),day:1,dayDate:new Date().toISOString(),history:[],xp:0,world:{Christmas:0,Botanical:0},counts:{},session:null,parking:[],loads:[],rewards:[],quests:[],weeklyGoal:25,settings:{skin:'Christmas',work:50,rest:10,sound:true,speech:false,volume:.4,voiceVolume:.4,ambientVolume:.2,ambient:false,ambientSound:'None',video:true,colors:{}},updated:0});
 export function localDay(date=new Date()){const d=new Date(date);return Number.isNaN(+d)?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
