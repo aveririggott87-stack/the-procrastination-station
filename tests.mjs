@@ -36,3 +36,22 @@ let sessionState=fresh();let a2={id:'test-session',mode:'Quick clean',queue:sess
 let a3={id:'repeat-session',mode:'Apartment reset',queue:a2.queue,index:0,completed:a2.completed,records:a2.records};const xpBefore=sessionState.xp;assert.equal(commitSession(sessionState,a3).xp,0);assert.equal(sessionState.xp,xpBefore);const historyBefore=sessionState.history.length;resetBoard(sessionState);assert.equal(sessionState.xp,0);assert.equal(sessionState.world.Christmas,0);assert.equal(sessionState.history.length,historyBefore);assert.equal(sessionState.tasks.length,61);console.log('Full reset, starting-room fallback, transactional rewards, cancellation persistence, duplicate XP and board reset tests passed');
 const {defaultMicrosteps}=await import('./tasks.js');assert(fresh().tasks.every(t=>defaultMicrosteps(t)?.length>=3));
 const entire=fresh();const all=planDetails(entire,'Apartment reset',300,'Medium','Entire apartment');const fullSession={id:'all-61',mode:all.mode,queue:all.queue,index:0,completed:[],records:{},worked:0};for(let i=0;i<fullSession.queue.length;i++){fullSession.index=i;stageTask(fullSession,10);assert.equal(entire.xp,0);}const fullResult=commitSession(entire,fullSession);assert.equal(fullResult.total,61);assert.equal(fullResult.credited,61);assert.equal(entire.history.filter(h=>h.kind==='task').length,61);assert(fullResult.xp>0);console.log('All 61 microstep checklists and complete full-reset transaction passed');
+
+// User-set priorities select scarce time first, then preserve the workflow sequence.
+const {taskPriority}=await import('./engine.js');
+const priorityState=fresh();priorityState.tasks=[
+ {id:'a',name:'Dust shelf',room:'Living room',min:5,days:1,difficulty:'easy',priority:'Low',weekday:''},
+ {id:'b',name:'Wipe counter',room:'Kitchen',min:5,days:1,difficulty:'easy',priority:'High',weekday:''},
+ {id:'c',name:'Clear desk',room:'Living room',min:5,days:1,difficulty:'easy',priority:'Normal',weekday:''}];
+assert.equal(plan(priorityState,'Quick clean',5,'Medium','Entire apartment')[0].id,'b');
+assert.deepEqual(plan(priorityState,'Quick clean',10,'Medium','Entire apartment').map(t=>t.id),['c','b']);
+assert.equal(plan(priorityState,'Quick clean',5,'Medium','Entire apartment',[],{task:'a'})[0].id,'a');
+assert.equal(plan(priorityState,'Apartment reset',5,'Medium','Entire apartment').length,3);
+assert.equal(plan(priorityState,'Apartment reset',5,'Medium','Entire apartment',[],{fitTime:true})[0].id,'b');
+priorityState.tasks[1].enabled=false;assert.equal(plan(priorityState,'Quick clean',5,'High','Entire apartment')[0].id,'c');priorityState.tasks[1].enabled=true;
+priorityState.tasks[1].done=new Date().toISOString();assert.equal(plan(priorityState,'Quick clean',5,'High','Entire apartment')[0].id,'c');assert.equal(plan(priorityState,'Apartment reset',5,'High','Entire apartment',[],{fitTime:true})[0].id,'b');
+priorityState.tasks[1].difficulty='hard';assert.equal(plan(priorityState,'Quick clean',5,'Low','Entire apartment')[0].id,'c');
+assert.equal(taskPriority({id:'5-1',days:1}),'High');assert.equal(taskPriority({id:'5-1',days:1,priority:'Low'}),'Low');
+assert.equal(taskPriority({id:'custom',days:7}),'Normal');
+const timedReset=planDetails(fresh(),'Apartment reset',300,'Medium','Entire apartment',[],{fitTime:true});assert(timedReset.estimate<=300);assert(timedReset.queue.length<61);assert(timedReset.reset&&!timedReset.full);assert(timedReset.queue.every((t,i)=>!i||timedReset.queue[i-1].phase<=t.phase));assert.equal(planDetails(fresh(),'Apartment reset',300,'Medium','Entire apartment').queue.length,61);
+console.log('Priority override, tight time budgets, scope, recurrence, effort and optional timed reset tests passed');
